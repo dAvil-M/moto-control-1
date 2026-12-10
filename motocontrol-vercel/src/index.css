@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-fondo: 245 245 247;
+  --color-superficie: 255 255 255;
+  --color-texto-primario: 29 29 31;
+  --color-texto-secundario: 110 110 115;
+  --color-borde: 229 229 234;
+  --color-borde-enfoque: 0 113 227;
+  --color-acento-primario: 0 113 227;
+  --color-acento-rojo: 255 59 48;
+  --color-acento-verde: 52 199 89;
+  --color-acento-amarillo: 255 159 10;
+}
+
+.dark {
+  --color-fondo: 0 0 0;
+  --color-superficie: 28 28 30;
+  --color-texto-primario: 245 245 247;
+  --color-texto-secundario: 152 152 157;
+  --color-borde: 58 58 60;
+  --color-borde-enfoque: 10 132 255;
+  --color-acento-primario: 10 132 255;
+  --color-acento-rojo: 255 69 58;
+  --color-acento-verde: 48 209 88;
+  --color-acento-amarillo: 255 159 10;
+}
+
+@layer base {
+  html {
+    font-size: 112.5%; /* Escala base a 18px para lectura cómoda estilo Apple */
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-fondo text-texto-primario text-base leading-relaxed;
+    transition: background-color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-superficie border border-borde rounded-card shadow-soft;
+  }
+
+  .card-elevada {
+    @apply bg-superficie border border-borde rounded-3xl shadow-soft-lg;
+  }
+
+  .label-field {
+    @apply block text-sm font-semibold text-texto-primario mb-1.5 tracking-tight;
+  }
+
+  .input-field {
+    @apply w-full bg-fondo border border-borde rounded-btn px-4 py-3 text-base text-texto-primario placeholder-texto-secundario/60 focus:outline-none focus:ring-2 focus:ring-borde-enfoque transition-all duration-200 min-h-[48px];
+  }
+
+  .input-field-error {
+    @apply border-acento-rojo focus:ring-acento-rojo;
+  }
+
+  .error-text {
+    @apply mt-1.5 text-sm font-medium text-acento-rojo;
+  }
+
+  .helper-text {
+    @apply mt-1.5 text-xs text-texto-secundario;
+  }
+
+  .btn-primary {
+    @apply bg-acento-primario text-white text-base font-semibold px-5 py-3 rounded-btn hover:opacity-90 active:scale-[0.99] transition-all duration-200 min-h-[48px] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply bg-superficie text-texto-primario border border-borde text-base font-semibold px-5 py-3 rounded-btn hover:bg-superficie/80 active:scale-[0.99] transition-all duration-200 min-h-[48px] disabled:opacity-50 cursor-pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar sutil estilo macOS */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 142, 147, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(142, 142, 147, 0.6);
+}
+
+/* Animación del modo sin conexión (icono que se mueve) */
+@keyframes offline-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) translateX(0);
+  }
+  15% {
+    transform: rotate(-14deg) translateX(-1px);
+  }
+  30% {
+    transform: rotate(12deg) translateX(1px);
+  }
+  45% {
+    transform: rotate(-9deg) translateX(-1px);
+  }
+  60% {
+    transform: rotate(7deg) translateX(1px);
+  }
+  75% {
+    transform: rotate(-4deg) translateX(0);
+  }
+}
+
+.animate-offline {
+  animation: offline-wiggle 1.2s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+@keyframes offline-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-offline-pulse {
+  animation: offline-pulse 1.3s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-offline,
+  .animate-offline-pulse {
+    animation: none;
+  }
+}
